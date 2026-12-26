@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
+<meta name="theme-color" content="#241023">
+<title>A little something for you</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app" data-theme="light">
+  <div id="topbar">
+    <button id="backBtn" class="hidden">&#8592; Back</button>
+    <button id="soundBtn" aria-label="sound">
+      <svg class="ico" viewBox="0 0 16 16"><path d="M2 6h3l4-3v10L5 10H2z" fill="currentColor"/><path d="M11 5.5a4 4 0 0 1 0 5" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div id="dots"></div>
+
+  <section class="scene center active" id="s-cover">
+    <div class="deco">
+      <span style="left:8%;top:16%;animation-delay:-1s">🌸</span>
+      <span style="left:84%;top:12%;animation-delay:-2.5s">💌</span>
+      <span style="left:12%;top:74%;animation-delay:-3.5s">🌿</span>
+      <span style="left:82%;top:70%;animation-delay:-.5s">🌸</span>
+      <span style="left:46%;top:6%;animation-delay:-4.2s">✨</span>
+    </div>
+    <div class="cover-wrap" id="coverOpen">
+      <div class="cover-hey" id="coverHey">hey there &#10084;</div>
+      <h1 class="title-hand cover-head">a little <span class="u">something</span><br>for you</h1>
+      <div class="envelope-big">
+        <svg viewBox="0 0 300 210">
+          <rect x="10" y="52" width="280" height="148" rx="12" fill="#fffdf8" stroke="#f0c4b6" stroke-width="2.5"/>
+          <path d="M10 190 L120 116 M290 190 L180 116" stroke="#f0c4b6" stroke-width="2.5" fill="none"/>
+          <polygon class="env-flap" points="8,58 292,58 150,152" fill="#fdf1e7" stroke="#f0c4b6" stroke-width="2.5" style="transform-box:fill-box;transform-origin:top center"/>
+          <g class="env-seal">
+            <circle cx="150" cy="104" r="24" fill="#d8476a"/>
+            <circle cx="150" cy="104" r="24" fill="none" stroke="#b83255" stroke-width="2"/>
+            <path d="M150 114 c-9,-7 -12,-13 -7,-17 c3,-3 6,-1 7,2 c1,-3 4,-5 7,-2 c5,4 2,10 -7,17 z" fill="#fff2f5"/>
+          </g>
+        </svg>
+        <div class="env-note">open me &#10084;</div>
+      </div>
+      <div class="footer"><button class="btn">Tap to open &#128140;</button></div>
+    </div>
+  </section>
+
+  <section class="scene center" id="s-surprise">
+    <div class="balloons"></div>
+    <div class="sur-wrap">
+      <div class="big-surprise" id="bigSurprise"></div>
+      <h1 class="title-hand sur-name" id="surName">Happy birthday!</h1>
+      <p class="sur-sub">You make ordinary days feel like celebrations &mdash; and today, especially.</p>
+      <div class="footer"><button class="btn" data-go="tree">Let's go &#8594;</button></div>
+    </div>
+  </section>
+
+  <section class="scene center" id="s-tree">
+    <div class="stage">
+      <canvas id="treeCanvas" width="340" height="340"></canvas>
+      <div class="tree-cap" id="treeCap">
+        <h2 id="treeName">Happy Birthday!</h2>
+        <p id="treeSub"></p>
+      </div>
+    </div>
+    <div class="footer"><button class="btn hidden" id="treeBtn" data-go="cake">Continue &#8594;</button></div>
+  </section>
+
+  <section class="scene center" id="s-cake">
+    <div class="stars" id="cakeStars"></div>
+    <div class="cake-stage">
+      <div class="cake-head">Make a wish</div>
+      <div class="cake-sub">make a wish, then tap the cake to blow out the candles</div>
+      <div class="glow"></div>
+      <div class="cake-hit" id="cakeHit">
+        <svg id="cakeSvg" viewBox="0 0 320 300">
+          <defs>
+            <linearGradient id="choc" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7d452f"/><stop offset="1" stop-color="#4b2417"/></linearGradient>
+            <linearGradient id="choc2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a4e35"/><stop offset="1" stop-color="#572b1b"/></linearGradient>
+            <radialGradient id="fl" cx="50%" cy="70%" r="60%"><stop offset="0" stop-color="#fff3c4"/><stop offset="1" stop-color="#ffb43d"/></radialGradient>
+          </defs>
+          <ellipse cx="160" cy="274" rx="142" ry="20" fill="#d9c6dd" opacity=".5"/>
+          <ellipse cx="160" cy="268" rx="142" ry="19" fill="#fbf3fb"/>
+          <ellipse cx="160" cy="264" rx="132" ry="15" fill="#efdcf0"/>
+          <rect x="66" y="206" width="188" height="60" rx="10" fill="url(#choc)"/>
+          <rect x="66" y="190" width="188" height="28" rx="13" fill="#f8cdd8"/>
+          <g fill="#f8cdd8"><circle cx="82" cy="216" r="11"/><circle cx="106" cy="216" r="11"/><circle cx="130" cy="216" r="11"/><circle cx="154" cy="216" r="11"/><circle cx="178" cy="216" r="11"/><circle cx="202" cy="216" r="11"/><circle cx="226" cy="216" r="11"/><circle cx="244" cy="216" r="11"/></g>
+          <g fill="#d8476a"><circle cx="96" cy="204" r="7"/><circle cx="160" cy="204" r="7"/><circle cx="224" cy="204" r="7"/></g>
+          <rect x="98" y="152" width="124" height="44" rx="9" fill="url(#choc2)"/>
+          <rect x="98" y="138" width="124" height="24" rx="12" fill="#f8cdd8"/>
+          <g fill="#f8cdd8"><circle cx="112" cy="160" r="9"/><circle cx="136" cy="160" r="9"/><circle cx="160" cy="160" r="9"/><circle cx="184" cy="160" r="9"/><circle cx="208" cy="160" r="9"/></g>
+          <g fill="#ffd66e"><circle cx="122" cy="152" r="4"/><circle cx="198" cy="152" r="4"/></g>
+          <rect x="128" y="106" width="64" height="34" rx="8" fill="url(#choc)"/>
+          <rect x="128" y="94" width="64" height="20" rx="10" fill="#f8cdd8"/>
+          <g fill="#f8cdd8"><circle cx="140" cy="110" r="8"/><circle cx="160" cy="110" r="8"/><circle cx="180" cy="110" r="8"/></g>
+          <g><rect x="135" y="52" width="7" height="42" rx="3.5" fill="#f2a93b"/><rect x="147" y="48" width="7" height="46" rx="3.5" fill="#5aa9e6"/><rect x="159" y="44" width="7" height="50" rx="3.5" fill="#7ec8b4"/><rect x="171" y="48" width="7" height="46" rx="3.5" fill="#f2748f"/><rect x="183" y="52" width="7" height="42" rx="3.5" fill="#a78bfa"/></g>
+          <g><g transform="translate(138.5,50)"><path class="flame" d="M0,-15 c6,6 7,13 0,17 c-7,-4 -6,-11 0,-17 z" fill="url(#fl)"/></g><g transform="translate(150.5,46)"><path class="flame" d="M0,-15 c6,6 7,13 0,17 c-7,-4 -6,-11 0,-17 z" fill="url(#fl)" style="animation-delay:-.2s"/></g><g transform="translate(162.5,42)"><path class="flame" d="M0,-15 c6,6 7,13 0,17 c-7,-4 -6,-11 0,-17 z" fill="url(#fl)" style="animation-delay:-.35s"/></g><g transform="translate(174.5,46)"><path class="flame" d="M0,-15 c6,6 7,13 0,17 c-7,-4 -6,-11 0,-17 z" fill="url(#fl)" style="animation-delay:-.1s"/></g><g transform="translate(186.5,50)"><path class="flame" d="M0,-15 c6,6 7,13 0,17 c-7,-4 -6,-11 0,-17 z" fill="url(#fl)" style="animation-delay:-.42s"/></g></g>
+          <g fill="#ffffff"><circle class="smoke" cx="138.5" cy="40" r="5" style="animation-delay:.1s"/><circle class="smoke" cx="150.5" cy="36" r="5" style="animation-delay:.2s"/><circle class="smoke" cx="162.5" cy="32" r="5" style="animation-delay:.15s"/><circle class="smoke" cx="174.5" cy="36" r="5" style="animation-delay:.25s"/><circle class="smoke" cx="186.5" cy="40" r="5" style="animation-delay:.3s"/></g>
+        </svg>
+      </div>
+      <div class="wish-note">Wish made &#10024;</div>
+    </div>
+    <div class="footer"><button class="btn hidden" id="cakeBtn" data-go="name">Continue &#8594;</button></div>
+  </section>
+
+  <section class="scene center" id="s-name">
+    <div class="name-stage">
+      <div class="name-head">Your name, in balloons</div>
+      <div class="name-sub">tap the balloons to pop them</div>
+      <div class="name-row" id="nameRow"></div>
+      <div class="bal-field" id="balField"></div>
+      <div class="bal-done" id="balDone"></div>
+    </div>
+    <div class="footer"><button class="btn hidden" id="nameBtn" data-go="reasons">Continue &#8594;</button></div>
+  </section>
+
+  <section class="scene" id="s-reasons">
+    <div class="reasons-head">
+      <h2>Five reasons you're loved</h2>
+      <div class="for" id="reasonsFor"></div>
+    </div>
+    <div class="env-grid" id="envGrid"></div>
+    <div class="reasons-count" id="reasonCount"></div>
+    <div class="footer"><button class="btn" id="reasonBtn" data-go="year">Continue &#8594;</button></div>
+  </section>
+
+  <section class="scene center" id="s-year">
+    <div class="year-stage">
+      <div class="year-head">
+        <h2>What a year</h2>
+        <div class="lead">a few moments worth keeping &mdash; tap a photo</div>
+      </div>
+      <div class="pile" id="pile"></div>
+      <div class="year-count" id="yearCount"></div>
+      <div class="footer"><button class="btn pale" id="yearBtn" data-go="envelope">Read my letter &#8594;</button></div>
+    </div>
+  </section>
+
+  <section class="scene center" id="s-envelope">
+    <div class="env-stage">
+      <div class="sealed" id="sealed">
+        <div class="body"><div class="when" id="sealedWhen">don't open before</div></div>
+        <div class="top-flap"></div>
+        <div class="bow">
+          <div class="rib-h"></div>
+          <div class="rib-v"></div>
+          <svg class="bow-svg" viewBox="0 0 120 72" width="118">
+            <path d="M60 34 C40 8, 6 14, 16 34 C22 46, 48 46, 60 34 Z" fill="#ef8fae" stroke="#dd6a92" stroke-width="2"/>
+            <path d="M60 34 C80 8, 114 14, 104 34 C98 46, 72 46, 60 34 Z" fill="#f7aec6" stroke="#dd6a92" stroke-width="2"/>
+            <path d="M58 38 C52 50, 44 58, 34 66" stroke="#ef8fae" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <path d="M62 38 C68 50, 76 58, 86 66" stroke="#f7aec6" stroke-width="8" fill="none" stroke-linecap="round"/>
+            <circle cx="60" cy="35" r="9" fill="#e8779b" stroke="#d25f86" stroke-width="2"/>
+          </svg>
+        </div>
+      </div>
+      <div class="tap-hint">Tap the bow &#10022;</div>
+    </div>
+  </section>
+
+  <section class="scene center" id="s-letter">
+    <div class="paper" id="paper">
+      <div class="doodle-heart">&#10084;</div>
+      <div class="sticker">&#127874;</div>
+      <div class="letter-text" id="letterText"></div>
+      <div class="letter-foot" id="letterFoot"><div class="hb">happy birthday!!</div><div class="mw">make a wish &#9733;</div></div>
+      <div class="corner-h">&#128149;</div>
+    </div>
+    <div class="skip-hint" id="skipHint">tap the paper to skip</div>
+    <div class="footer"><button class="btn hidden" id="letterBtn" data-go="thread">One more thing &#8594;</button></div>
+  </section>
+
+  <section class="scene center" id="s-thread">
+    <div class="thread-stage">
+      <div class="kicker" id="kicker">One Red Thread</div>
+      <div class="thread-title" id="threadTitle"></div>
+      <div class="hoop-scene" id="hoopScene">
+        <svg class="hoop-svg" viewBox="0 0 360 430">
+          <defs>
+            <linearGradient id="wood" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#dcaf72"/><stop offset=".5" stop-color="#c1915a"/><stop offset="1" stop-color="#9a6d38"/></linearGradient>
+            <radialGradient id="fab" cx="50%" cy="40%" r="72%"><stop offset="0" stop-color="#fdf9ee"/><stop offset=".72" stop-color="#f8efdd"/><stop offset="1" stop-color="#eee1c8"/></radialGradient>
+            <linearGradient id="petal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f9c2d1"/><stop offset="1" stop-color="#e98ba6"/></linearGradient>
+            <linearGradient id="redg" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#d0384a"/><stop offset="1" stop-color="#9d1e30"/></linearGradient>
+            <filter id="soft" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="0" dy="7" stdDeviation="6" flood-color="#3d1226" flood-opacity=".5"/></filter>
+            <g id="flower"><g fill="url(#petal)"><circle cx="0" cy="-13" r="9.5"/><circle cx="12.4" cy="-4" r="9.5"/><circle cx="7.7" cy="10.6" r="9.5"/><circle cx="-7.7" cy="10.6" r="9.5"/><circle cx="-12.4" cy="-4" r="9.5"/></g><circle cx="0" cy="0" r="6.5" fill="#f6d06b"/><circle cx="0" cy="0" r="2.6" fill="#e0a83c"/></g>
+          </defs>
+          <circle cx="180" cy="170" r="118" fill="url(#fab)"/>
+          <g opacity=".06" stroke="#b08c58" stroke-width="1"><path d="M64 130 H296 M64 170 H296 M64 210 H296 M120 60 V280 M180 54 V286 M240 60 V280" fill="none"/></g>
+          <circle cx="180" cy="170" r="126" fill="none" stroke="url(#wood)" stroke-width="15"/>
+          <circle cx="180" cy="170" r="133.5" fill="none" stroke="rgba(60,32,12,.4)" stroke-width="2"/>
+          <circle cx="180" cy="170" r="118.5" fill="none" stroke="rgba(60,32,12,.3)" stroke-width="3"/>
+          <g><rect x="162" y="10" width="36" height="38" rx="7" fill="url(#wood)" stroke="rgba(60,32,12,.35)" stroke-width="1.5"/><rect x="170" y="0" width="20" height="14" rx="5" fill="#e0b268" stroke="rgba(60,32,12,.35)" stroke-width="1.5"/><line x1="180" y1="2" x2="180" y2="12" stroke="rgba(60,32,12,.45)" stroke-width="2"/></g>
+          <g><ellipse cx="52" cy="84" rx="16" ry="8" fill="#9dbb7e" transform="rotate(-30 52 84)"/><ellipse cx="312" cy="86" rx="16" ry="8" fill="#9dbb7e" transform="rotate(30 312 86)"/><use href="#flower" transform="translate(66,102) scale(1.15)"/><use href="#flower" transform="translate(96,66) scale(.92) rotate(18)"/><use href="#flower" transform="translate(44,64) scale(.8) rotate(-12)"/><use href="#flower" transform="translate(92,124) scale(.74) rotate(30)"/><use href="#flower" transform="translate(300,98) scale(1.1) rotate(10)"/><use href="#flower" transform="translate(266,64) scale(.88) rotate(-16)"/><use href="#flower" transform="translate(316,58) scale(.78) rotate(24)"/><use href="#flower" transform="translate(272,122) scale(.72) rotate(-26)"/></g>
+          <g fill="none" stroke="#c52b3e" stroke-width="2.6" stroke-linecap="round"><path d="M188 256 C200 284 206 300 206 318"/><path d="M258 334 C244 346 234 352 226 356"/></g>
+          <g transform="rotate(-3 116 356)" filter="url(#soft)">
+            <rect x="8" y="316" width="224" height="82" rx="9" fill="#fdf7ea" stroke="#e9d9bf" stroke-width="2"/>
+            <text id="labelName" x="24" y="348" font-family="Caveat" font-size="24" font-weight="700" fill="#c5343f">Happy birthday!</text>
+            <text id="labelFrom" x="24" y="378" font-family="Caveat" font-size="17" fill="#d4738a">one thread, from by</text>
+            <ellipse cx="140" cy="342" rx="40" ry="15" fill="none" stroke="#4f6fd8" stroke-width="2.4" opacity=".85" transform="rotate(-4 140 342)"/>
+            <text x="200" y="378" font-family="Caveat" font-size="15" fill="#c5343f">&#9829;</text>
+          </g>
+          <g transform="translate(276,324)">
+            <rect x="-5" y="-26" width="10" height="22" fill="#c99a5c"/>
+            <ellipse cx="0" cy="-26" rx="11" ry="5" fill="#e0b268"/>
+            <rect x="-17" y="-6" width="34" height="46" rx="5" fill="url(#redg)"/>
+            <ellipse cx="0" cy="-6" rx="23" ry="9.5" fill="#d3a064" stroke="#a97a3c" stroke-width="1.5"/>
+            <ellipse cx="0" cy="40" rx="23" ry="9.5" fill="#c08f52" stroke="#a97a3c" stroke-width="1.5"/>
+            <ellipse cx="0" cy="-6" rx="12" ry="5" fill="#b98549"/>
+          </g>
+        </svg>
+        <canvas class="stitch-canvas" id="stitchCanvas"></canvas>
+        <div class="sew-note" id="sewNote"></div>
+      </div>
+      <div class="thread-caption">Watch it sew; tap to sew again</div>
+    </div>
+    <div class="footer"><button class="btn hidden" id="threadBtn" data-go="finale">Continue &#8594;</button></div>
+  </section>
+
+  <section class="scene center" id="s-finale">
+    <div class="finale-stage">
+      <div class="sig">&#10084;</div>
+      <h1 id="finaleName"></h1>
+      <div class="sig" id="finaleSig"></div>
+      <div class="made">one page, sewn &amp; sent with love</div>
+    </div>
+    <div class="footer"><button class="btn pale" id="replayBtn">Replay from the start &#8634;</button></div>
+  </section>
+
+  <canvas id="fx"></canvas>
+</div>
+<script src="app.js"></script>
+</body>
+</html>
